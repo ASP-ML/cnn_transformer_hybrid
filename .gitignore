@@ -47,3 +47,7 @@ models/07_modular_hybrid/**/*.pth
 !models/07_modular_hybrid/ModeloW/**/summary_*.csv
 !models/07_modular_hybrid/ModeloW/baselines/*.csv
 
+# Forzar la exclusión de cache a pesar del tracking forzado
+models/07_modular_hybrid/**/__pycache__/
+models/07_modular_hybrid/**/*.pyc
+
