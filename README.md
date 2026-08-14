@@ -53,13 +53,29 @@ Ensure you have Python 3.9+ installed. The required dependencies include:
 - `mne` (for loading raw EEG `.edf` files)
 - `matplotlib`, `seaborn` (for visualization)
 
-### Data Preparation
-The code expects the PhysioNet EEG Motor Movement/Imagery Dataset. Ensure the raw `.edf` files are correctly located in your data directory and configured in `config.py`.
+### Installation & Setup
 
-Navigate to the active codebase directory to run the scripts:
+1. **Clone the repository:**
 ```bash
 git clone https://github.com/ASP-ML/cnn_transformer_hybrid.git
-cd cnn_transformer_hybrid/models/07_modular_hybrid
+cd cnn_transformer_hybrid
+```
+
+2. **Set up the virtual environment and install dependencies:**
+```bash
+python -m venv .venv
+
+# On Linux/macOS:
+source .venv/bin/activate
+# On Windows:
+# .venv\Scripts\activate
+
+pip install -r requirements.txt
+```
+
+3. **Navigate to the active codebase module:**
+```bash
+cd models/07_modular_hybrid
 ```
 
 ---
