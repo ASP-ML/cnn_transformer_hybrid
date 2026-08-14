@@ -58,7 +58,8 @@ The code expects the PhysioNet EEG Motor Movement/Imagery Dataset. Ensure the ra
 
 Navigate to the active codebase directory to run the scripts:
 ```bash
-cd models/07_modular_hybrid
+git clone https://github.com/ASP-ML/cnn_transformer_hybrid.git
+cd cnn_transformer_hybrid/models/07_modular_hybrid
 ```
 
 ---
@@ -112,4 +113,21 @@ python scripts/benchmark_cpu.py
 ---
 
 ## 📝 Citation
-If you find this repository or architecture useful in your research, please consider citing our work once published.
+
+If you use this code, models, or methodology in your research, please consider citing our work:
+
+```bibtex
+
+```
+
+**APA format:**
+
+
+
+---
+
+## 📜 License
+
+This project is released under the [MIT License](LICENSE).
+
+Copyright (c) 2025 Cuascota et al.
