@@ -40,6 +40,8 @@ models/07_modular_hybrid/**/*.csv
 models/07_modular_hybrid/**/*.json
 models/07_modular_hybrid/**/*.pt
 models/07_modular_hybrid/**/*.pth
+models/07_modular_hybrid/**/*.npy
+models/07_modular_hybrid/**/*.npz
 
 # Excepciones: Conservar CSVs específicos de resultados
 !models/07_modular_hybrid/Ablaciones/*.csv
