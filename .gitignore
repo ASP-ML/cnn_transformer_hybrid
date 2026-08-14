@@ -1,9 +1,6 @@
 # Virtual environment
 .venv/
-
-# Claude Code
-.claude/
-CLAUDE.md
+__pycache__/
 
 # Misc
 node_modules/
@@ -21,6 +18,9 @@ data/**
 !data/raw/
 !data/raw/.gitkeep
 
+# ---- PRIVATE / UNTRACKED FILES ----
+private/
+
 # ---- MODELS ----
 models/*
 
@@ -28,23 +28,22 @@ models/*
 !models/00_folds/
 !models/00_folds/**
 
-# 04_hybrid: solo cnntransformer2c.ipynb y ModeloW
-!models/04_hybrid/
-models/04_hybrid/*
-!models/04_hybrid/cnntransformer2c.ipynb
-!models/04_hybrid/ModeloW/
+# 04_hybrid: IGNORE LEGACY CODE
+models/04_hybrid/
 
-# ModeloW/nb2_h6: archivos globales finales (png, pdf, csv)
-models/04_hybrid/ModeloW/*
-!models/04_hybrid/ModeloW/nb2_h6/
-models/04_hybrid/ModeloW/nb2_h6/*
-!models/04_hybrid/ModeloW/nb2_h6/*.png
-!models/04_hybrid/ModeloW/nb2_h6/*.pdf
-!models/04_hybrid/ModeloW/nb2_h6/*.csv
+# 07_modular_hybrid: NEW MODULAR CODE
+!models/07_modular_hybrid/
+!models/07_modular_hybrid/**
+models/07_modular_hybrid/**/*.png
+models/07_modular_hybrid/**/*.pdf
+models/07_modular_hybrid/**/*.csv
+models/07_modular_hybrid/**/*.json
+models/07_modular_hybrid/**/*.pt
+models/07_modular_hybrid/**/*.pth
 
-# ModeloW folds: solo consumption reports
-!models/04_hybrid/ModeloW/nb2_h6/nb2_h6/
-models/04_hybrid/ModeloW/nb2_h6/nb2_h6/*
-!models/04_hybrid/ModeloW/nb2_h6/nb2_h6/fold*/
-models/04_hybrid/ModeloW/nb2_h6/nb2_h6/fold*/*
-!models/04_hybrid/ModeloW/nb2_h6/nb2_h6/fold*/consumption_*.json
+# Excepciones: Conservar CSVs específicos de resultados
+!models/07_modular_hybrid/Ablaciones/*.csv
+!models/07_modular_hybrid/ModeloW/**/computational_*.csv
+!models/07_modular_hybrid/ModeloW/**/summary_*.csv
+!models/07_modular_hybrid/ModeloW/baselines/*.csv
+

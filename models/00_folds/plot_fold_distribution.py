@@ -111,7 +111,7 @@ fig.legend(*ax.get_legend_handles_labels(), frameon=True, edgecolor="black",
 
 plt.tight_layout(rect=[0, 0.10, 1, 1])
 
-out_path = HERE / "fold_distribution.pdf"
-fig.savefig(out_path, format="pdf", bbox_inches="tight", pad_inches=0.02)
+out_path = HERE / "fold_distribution.png"
+fig.savefig(out_path, format="png", dpi=600, bbox_inches="tight", pad_inches=0.02)
 plt.close(fig)
 print(f"Saved: {out_path}")
