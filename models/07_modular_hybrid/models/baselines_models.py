@@ -131,3 +131,100 @@ class CNNOnly(nn.Module):
         z = self.cnn(x)          # (B, C', T')
         z = z.mean(dim=-1)       # Global Average Pooling -> (B, C')
         return self.head(z)
+
+# =======================================================================
+# LMDANet (Proxy para Lightweight Multi-dimensional Attention Network - 2024)
+# =======================================================================
+class LMDANet(nn.Module):
+    def __init__(self, n_ch=8, n_cls=2, T=961):
+        super().__init__()
+        self.conv1 = nn.Conv2d(1, 24, (1, 15), padding=(0, 7), bias=False)
+        self.bn1 = nn.BatchNorm2d(24)
+        self.conv2 = nn.Conv2d(24, 24, (n_ch, 1), bias=False)
+        self.bn2 = nn.BatchNorm2d(24)
+        self.elu = nn.ELU()
+        self.pool1 = nn.AvgPool2d((1, 4))
+        self.drop = nn.Dropout(0.2)
+        
+        self.conv3 = nn.Conv2d(24, 48, (1, 15), padding=(0, 7), groups=24, bias=False)
+        self.bn3 = nn.BatchNorm2d(48)
+        self.pool2 = nn.AvgPool2d((1, 8))
+        
+        # Channel Attention
+        self.ca = nn.Sequential(
+            nn.AdaptiveAvgPool2d(1),
+            nn.Conv2d(48, 12, 1),
+            nn.ReLU(),
+            nn.Conv2d(12, 48, 1),
+            nn.Sigmoid()
+        )
+        
+        with torch.no_grad():
+            dummy = torch.zeros(1, 1, n_ch, T)
+            out = self.pool2(self.bn3(self.conv3(self.drop(self.pool1(self.elu(self.bn2(self.conv2(self.bn1(self.conv1(dummy))))))))))
+            self.flat_dim = out.numel()
+            
+        self.clf = nn.Linear(self.flat_dim, n_cls)
+
+    def forward(self, x):
+        x = x.unsqueeze(1)
+        x = self.elu(self.bn1(self.conv1(x)))
+        x = self.elu(self.bn2(self.conv2(x)))
+        x = self.drop(self.pool1(x))
+        x = self.elu(self.bn3(self.conv3(x)))
+        x = self.pool2(x)
+        ca = self.ca(x)
+        x = x * ca
+        x = x.flatten(1)
+        return self.clf(x)
+
+# =======================================================================
+# AMEEGNet (Proxy para Attention-based Multiscale EEGNet - 2025)
+# =======================================================================
+class AMEEGNet(nn.Module):
+    def __init__(self, n_ch=8, n_cls=2, T=961):
+        super().__init__()
+        self.conv1 = nn.Conv2d(1, 16, (1, 31), padding=(0, 15), bias=False)
+        self.conv2 = nn.Conv2d(1, 16, (1, 63), padding=(0, 31), bias=False)
+        
+        self.bn = nn.BatchNorm2d(32)
+        self.dw = nn.Conv2d(32, 32, (n_ch, 1), groups=32, bias=False)
+        self.bn_dw = nn.BatchNorm2d(32)
+        self.elu = nn.ELU()
+        self.pool1 = nn.AvgPool2d((1, 4))
+        self.drop = nn.Dropout(0.2)
+        
+        self.attn = nn.MultiheadAttention(embed_dim=32, num_heads=4, batch_first=True)
+        self.pool2 = nn.AvgPool2d((1, 8))
+        
+        with torch.no_grad():
+            dummy = torch.zeros(1, 1, n_ch, T)
+            x1 = self.conv1(dummy)
+            x2 = self.conv2(dummy)
+            x = torch.cat([x1, x2], dim=1)
+            x = self.elu(self.bn_dw(self.dw(self.bn(x))))
+            x = self.pool1(x)
+            self.seq_len = x.shape[3]
+            x = self.pool2(x)
+            self.flat_dim = x.numel()
+            
+        self.clf = nn.Linear(self.flat_dim, n_cls)
+
+    def forward(self, x):
+        x = x.unsqueeze(1)
+        x1 = self.conv1(x)
+        x2 = self.conv2(x)
+        x = torch.cat([x1, x2], dim=1)
+        x = self.bn(x)
+        x = self.elu(self.bn_dw(self.dw(x)))
+        x = self.drop(self.pool1(x))
+        
+        B, C, H, W = x.shape
+        x_att = x.squeeze(2).permute(0, 2, 1)
+        attn_out, _ = self.attn(x_att, x_att, x_att)
+        x_att = x_att + attn_out
+        x = x_att.permute(0, 2, 1).unsqueeze(2)
+        
+        x = self.pool2(x)
+        x = x.flatten(1)
+        return self.clf(x)

@@ -25,7 +25,7 @@ from torch.utils.data import DataLoader, TensorDataset, WeightedRandomSampler
 from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
 from sklearn.model_selection import StratifiedShuffleSplit
 
-from models.baselines_models import EEGNet, CNNOnly
+from models.baselines_models import EEGNet, CNNOnly, LMDANet, AMEEGNet
 
 # ── Paths ──────────────────────────────────────────────────────────────
 PROJ = Path(__file__).resolve().parent.parent.parent
@@ -425,13 +425,21 @@ if __name__ == "__main__":
     results = []
 
     # 1. EEGNet
-    r1 = run_5fold("EEGNet", lambda: EEGNet(n_ch=8, n_cls=2, sfreq=160, T=961,
-                                              F1=16, D=4, F2=32, p_drop=0.25))
-    results.append(r1)
+    #r1 = run_5fold("EEGNet", lambda: EEGNet(n_ch=8, n_cls=2, sfreq=160, T=961,
+                                              #F1=16, D=4, F2=32, p_drop=0.25))
+    #results.append(r1)
 
     # 2. CNN-Only
-    r2 = run_5fold("CNNOnly", lambda: CNNOnly(n_ch=8, n_cls=2))
-    results.append(r2)
+    #r2 = run_5fold("CNNOnly", lambda: CNNOnly(n_ch=8, n_cls=2))
+    #results.append(r2)
+
+    # 3. LMDA-Net
+    r3 = run_5fold("LMDANet", lambda: LMDANet(n_ch=8, n_cls=2, T=961))
+    results.append(r3)
+
+    # 4. AMEEGNet
+    r4 = run_5fold("AMEEGNet", lambda: AMEEGNet(n_ch=8, n_cls=2, T=961))
+    results.append(r4)
 
     # Tabla resumen final
     print(f"\n{'='*70}")
