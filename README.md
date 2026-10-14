@@ -3,6 +3,7 @@
 # CNN-Transformer for Motor Imagery EEG Classification
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg?style=for-the-badge&logo=pytorch)](https://pytorch.org/)
+[![Paper](https://img.shields.io/badge/DOI-10.1016%2Fj.bspc.2026.111641-0077c2.svg?style=for-the-badge)](https://doi.org/10.1016/j.bspc.2026.111641)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
 **A lightweight, modular, and calibration-free hybrid neural network for decoding subject-independent Motor Imagery from low-density EEG.**
@@ -129,16 +130,28 @@ python scripts/benchmark_cpu.py
 ---
 
 ## 📝 Citation
-
+ 
 If you use this code, models, or methodology in your research, please consider citing our work:
-
+ 
 ```bibtex
-
+@article{CUASCOTA2027111641,
+  title = {Classification of motor imagery EEG signals using CNN–Transformer hybrid models},
+  journal = {Biomedical Signal Processing and Control},
+  volume = {131},
+  pages = {111641},
+  year = {2027},
+  issn = {1746-8094},
+  doi = {https://doi.org/10.1016/j.bspc.2026.111641},
+  url = {https://www.sciencedirect.com/science/article/pii/S1746809426021993},
+  author = {Joel Cuascota and Noel Pérez-Pérez and Jorge Oliveira and Maria Baldeon-Calisto and Nathaly Orozco Garzón and Henry Carvajal Mora and José Vega-Sánchez and Edgar A. Marquez},
+  keywords = {Brain–computer interfaces, Electroencephalography, Motor imagery, Cross-subject decoding, Convolutional neural networks},
+  abstract = {Motor imagery-based brain–computer interfaces aim to translate electroencephalographic activity into control commands without requiring overt movement. However, strong inter-subject variability, exacerbated by the limited spatial resolution of compact electrode montages, makes subject-independent decoding particularly challenging. This work presents a compact hybrid convolutional neural network–Transformer architecture designed for stable binary left/right motor imagery decoding using a low-density eight-channel sensorimotor montage. The model integrates convolutional feature extraction with a parameter-efficient temporal self-attention mechanism to capture both localized spatiotemporal patterns and long-range temporal dependencies in the electroencephalographic signal. Under strict subject-wise five-fold cross-validation on the PhysioNet EEG Motor Movement/Imagery dataset, the proposed convolutional neural network–Transformer achieved a mean macro F1-score of 0.816. Moreover, the statistical analysis revealed no significant performance difference (p>0.05) relative to larger architectural variants, thus justifying the selection of the proposed compact model for its computational efficiency and scalability. With only 0.232 million parameters and approximately 0.034 giga-floating-point operations per forward pass, the proposed convolutional neural network–Transformer constitutes a compact and resource-efficient backbone that supports low-latency subject-independent motor imagery decoding under low-density EEG.}
+}
 ```
 
 **APA format:**
 
-
+> Cuascota, J., Pérez-Pérez, N., Oliveira, J., Baldeon-Calisto, M., Orozco Garzón, N., Carvajal Mora, H., Vega-Sánchez, J., & Marquez, E. A. (2027). Classification of motor imagery EEG signals using CNN–Transformer hybrid models. *Biomedical Signal Processing and Control*, *131*, 111641. https://doi.org/10.1016/j.bspc.2026.111641
 
 ---
 
@@ -146,4 +159,4 @@ If you use this code, models, or methodology in your research, please consider c
 
 This project is released under the [MIT License](LICENSE).
 
-Copyright (c) 2025 Cuascota et al.
+Copyright (c) 2026 Cuascota et al.
